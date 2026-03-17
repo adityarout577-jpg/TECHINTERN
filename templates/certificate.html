@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Your Certificate - Online Internship Portal{% endblock %}
+
+{% block content %}
+<div class="page-header" style="margin-bottom: 2rem; padding: 1rem 0;">
+    <h1 class="gradient-text">Certificate of Completion</h1>
+    <p>Congratulations! Here is your digital credential.</p>
+</div>
+
+<div class="certificate-wrapper glassmorphism" id="certificateNode">
+    <div class="cert-header">Certificate</div>
+    <div class="cert-body">This is to proudly certify that</div>
+    <div class="cert-name">{{ name }}</div>
+    <div class="cert-body">has successfully completed the industry-certified course:<br><strong>{{ course_name }}</strong></div>
+    
+    <div class="seal">ADDYMP<br>VERIFIED</div>
+    
+    <div class="cert-footer">
+        <div>
+            <div class="cert-sig" style="margin-bottom: 5px;"></div>
+            Director of Education
+        </div>
+        <div>
+            <div class="cert-sig" style="margin-bottom: 5px;"></div>
+            Course Instructor
+        </div>
+    </div>
+    
+    <div class="cert-id">Credential ID: {{ cert_id }} | Date: 2026</div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+     <button class="btn btn-outline" style="margin-right: 1rem;" onclick="window.print()">🖨️ Print Certificate</button>
+     <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Home</a>
+</div>
+
+<style>
+/* Print-specific styles so only the certificate prints nicely */
+@media print {
+    body * { visibility: hidden; }
+    #certificateNode, #certificateNode * { visibility: visible; }
+    #certificateNode {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 2rem;
+        box-shadow: none;
+        border: 4px solid #333;
+        background: white !important; /* Force white bg for print */
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+    }
+    .cert-header, .seal { color: #b45309 !important; }
+    .cert-name { color: #000 !important; border-color: #000 !important; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Courses - Online Internship Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="gradient-text">Computer Science Internships & Courses</h1>
+    <p>Dive deep into top-tier tech domains. 100% Free.</p>
+</div>
+
+<div class="course-grid">
+    <div class="course-card glass-panel">
+        <div class="course-header" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">
+            <h3>Full Stack Web Development</h3>
+            <span class="badge">Beginner to Pro</span>
+        </div>
+        <div class="course-body">
+            <p>Master MERN stack and build scalable web applications. Learn React, Node.js, and databases.</p>
+            <ul class="course-features">
+                <li>✅ 40+ Hours Content</li>
+                <li>✅ 5 Real-world Projects</li>
+                <li>✅ Certificate Included</li>
+                <li>▶️ <a href="https://www.youtube.com/watch?v=bMknfKXIFA8" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch React Course on YouTube</a></li>
+            </ul>
+
+            <div class="course-qa glassmorphism" style="margin-top:1.5rem; padding:1rem; border-radius:0.5rem; font-size:0.9rem;">
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Do I need prior experience?</strong>
+                <span class="text-muted">A: Basic HTML/CSS knowledge is recommended but not mandatory. We start from scratch!</span>
+                <br><br>
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: What tech stack is covered?</strong>
+                 <span class="text-muted">A: MongoDB, Express.js, React, and Node.js.</span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="{{ url_for('videos') }}" class="btn btn-outline" style="flex:1; text-align:center;">Start Learning</a>
+                <a href="{{ url_for('course_quiz', course_id='react') }}" class="btn btn-primary" style="flex:1; text-align:center;">Take Quiz & Certify</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="course-card glass-panel">
+        <div class="course-header" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+            <h3>Machine Learning Engineering</h3>
+            <span class="badge">Intermediate</span>
+        </div>
+         <div class="course-body">
+            <p>Dive into AI. Understand algorithms, build models with Python, TensorFlow, and PyTorch.</p>
+            <ul class="course-features">
+                <li>✅ 50+ Hours Content</li>
+                <li>✅ Kaggle Competitions Prep</li>
+                <li>✅ Certificate Included</li>
+                <li>▶️ <a href="https://www.youtube.com/watch?v=NWONeJKn6kc" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch ML Course on YouTube</a></li>
+            </ul>
+
+            <div class="course-qa glassmorphism" style="margin-top:1.5rem; padding:1rem; border-radius:0.5rem; font-size:0.9rem;">
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Is math required?</strong>
+                <span class="text-muted">A: Yes, fundamental Linear Algebra and Calculus are reviewed, but prior knowledge helps.</span>
+                <br><br>
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Will we build deep neural nets?</strong>
+                 <span class="text-muted">A: Absolutely! Modules cover CNNs, RNNs, and Transformers.</span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="{{ url_for('videos') }}" class="btn btn-outline" style="flex:1; text-align:center;">Start Learning</a>
+                <a href="{{ url_for('course_quiz', course_id='ml') }}" class="btn btn-primary" style="flex:1; text-align:center;">Take Quiz & Certify</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="course-card glass-panel">
+        <div class="course-header" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);">
+            <h3>Cloud Computing & DevOps</h3>
+            <span class="badge">Advanced</span>
+        </div>
+         <div class="course-body">
+            <p>Deploy applications using AWS, master Docker and Kubernetes, and implement CI/CD pipelines.</p>
+            <ul class="course-features">
+                <li>✅ 35+ Hours Content</li>
+                <li>✅ AWS Certification Prep</li>
+                <li>✅ Certificate Included</li>
+                <li>▶️ <a href="https://www.youtube.com/watch?v=pTFZFxd4hOI" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch Docker Course on YouTube</a></li>
+            </ul>
+
+            <div class="course-qa glassmorphism" style="margin-top:1.5rem; padding:1rem; border-radius:0.5rem; font-size:0.9rem;">
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Which cloud provider do we use?</strong>
+                <span class="text-muted">A: The course primarily focuses on AWS but principles apply to Azure and GCP.</span>
+                <br><br>
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Do I need a credit card for AWS limits?</strong>
+                 <span class="text-muted">A: We try to stay strictly within the AWS Free Tier limitations.</span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="{{ url_for('videos') }}" class="btn btn-outline" style="flex:1; text-align:center;">Start Learning</a>
+                <a href="{{ url_for('course_quiz', course_id='aws') }}" class="btn btn-primary" style="flex:1; text-align:center;">Take Quiz & Certify</a>
+            </div>
+        </div>
+    </div>
+    <div class="course-card glass-panel">
+        <div class="course-header" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">
+            <h3>Web Design</h3>
+            <span class="badge">Beginner</span>
+        </div>
+         <div class="course-body">
+            <p>Learn the principles of modern web design, UI/UX, typography, and responsive layouts using Figma and CSS.</p>
+            <ul class="course-features">
+                <li>✅ 25+ Hours Content</li>
+                <li>✅ Design Portfolio Projects</li>
+                <li>✅ Certificate Included</li>
+                <li>▶️ <a href="https://www.youtube.com/watch?v=1Rs2ND1ryYc" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch Figma/CSS Course on YouTube</a></li>
+            </ul>
+
+            <div class="course-qa glassmorphism" style="margin-top:1.5rem; padding:1rem; border-radius:0.5rem; font-size:0.9rem;">
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Do I need to know how to code to design?</strong>
+                <span class="text-muted">A: No, this course focuses entirely on UI/UX aesthetics and Figma basics before diving into HTML/CSS styling.</span>
+                <br><br>
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Will this help me create beautiful interfaces?</strong>
+                 <span class="text-muted">A: Yes, we focus heavily on typography, color theory, and modern design trends.</span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="{{ url_for('videos') }}" class="btn btn-outline" style="flex:1; text-align:center;">Start Learning</a>
+                <a href="{{ url_for('course_quiz', course_id='webdesign') }}" class="btn btn-primary" style="flex:1; text-align:center;">Take Quiz & Certify</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="course-card glass-panel">
+        <div class="course-header" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">
+            <h3>Skill Based Technology</h3>
+            <span class="badge">All Levels</span>
+        </div>
+         <div class="course-body">
+            <p>Master practical software tools, version control, soft skills, and essential technology workflows needed in modern workplaces.</p>
+            <ul class="course-features">
+                <li>✅ 20+ Hours Content</li>
+                <li>✅ Real-world Software Tools</li>
+                <li>✅ Certificate Included</li>
+                <li>▶️ <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch Git & Tools Course on YouTube</a></li>
+            </ul>
+
+            <div class="course-qa glassmorphism" style="margin-top:1.5rem; padding:1rem; border-radius:0.5rem; font-size:0.9rem;">
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: What specific technologies are covered?</strong>
+                <span class="text-muted">A: Git, GitHub, Command Line Basics, Postman, Agile workflows, and Docker fundamentals.</span>
+                <br><br>
+                <strong style="color:var(--text-main); display:block; margin-bottom:0.5rem;">Q: Is this course for beginners or advanced devs?</strong>
+                 <span class="text-muted">A: It is for anyone looking to increase their day-to-day productivity as a software engineer.</span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="{{ url_for('videos') }}" class="btn btn-outline" style="flex:1; text-align:center;">Start Learning</a>
+                <a href="{{ url_for('course_quiz', course_id='skilltech') }}" class="btn btn-primary" style="flex:1; text-align:center;">Take Quiz & Certify</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

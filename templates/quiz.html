@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}{{ quiz.title }} - Online Internship Portal{% endblock %}
+
+{% block content %}
+<div class="page-header" style="margin-bottom: 2rem; padding: 1rem 0;">
+    <h1 class="gradient-text">{{ quiz.title }}</h1>
+    <p>Test your knowledge for the <strong>{{ quiz.cert_name }}</strong> course. Score 60% or higher to earn your certified digital credential.</p>
+</div>
+
+<div class="test-container" id="quizFormContainer">
+    <form id="courseQuizForm">
+        {% for q in quiz.questions %}
+        {% set outer_loop = loop %}
+        <div class="question-card glass-panel" id="q_{{ outer_loop.index0 }}">
+            <h3 class="question-title">{{ outer_loop.index }}. {{ q.q }}</h3>
+            <div class="options">
+                {% for opt in q.options %}
+                <label class="option-label">
+                    <input type="radio" name="q_{{ outer_loop.index0 }}" value="{{ loop.index0 }}" required>
+                    {{ opt }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-lg pulse-effect w-100" id="submitBtn">Submit Quiz</button>
+        </div>
+    </form>
+</div>
+
+<!-- Modal for Results -->
+<div class="result-modal" id="resultModal">
+    <div class="result-content" style="background: var(--surface); color: var(--text-main);">
+        <div id="resultIcon" class="result-icon">⏳</div>
+        <h2 id="resultHeading">Grading...</h2>
+        <div class="score-text" id="scoreText">--</div>
+        <p id="resultMessage" style="color: var(--text-muted); margin-bottom: 2rem;">Please wait while we evaluate your answers.</p>
+        
+        <div id="actionButtons" style="display: none;">
+            <a href="#" id="certBtn" class="btn btn-primary w-100 mb-md" style="margin-bottom: 1rem;">View Certificate</a>
+            <button onclick="closeModal()" class="btn btn-outline w-100">Try Again</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// We pass the correct answer indices straight to frontend for instant demo validation
+// In a true professional app, validation would be strictly backend.
+const correctAnswers = {{ quiz.questions | map(attribute='correct') | list | tojson }};
+const courseId = "{{ course_id }}";
+
+document.getElementById('courseQuizForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    let score = 0;
+    for(let i = 0; i < correctAnswers.length; i++) {
+        const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+        if(selected && parseInt(selected.value) === correctAnswers[i]) {
+            score++;
+        }
+    }
+    
+    // Show Modal Loading State
+    const modal = document.getElementById('resultModal');
+    const icon = document.getElementById('resultIcon');
+    const heading = document.getElementById('resultHeading');
+    const scoreText = document.getElementById('scoreText');
+    const msg = document.getElementById('resultMessage');
+    const btnGroup = document.getElementById('actionButtons');
+    const certBtn = document.getElementById('certBtn');
+    
+    modal.style.display = 'flex';
+    btnGroup.style.display = 'none';
+    icon.textContent = '⏳';
+    heading.textContent = 'Grading...';
+    scoreText.textContent = '--';
+    msg.textContent = 'Evaluating your submission...';
+    
+    try {
+        const response = await fetch('/submit_quiz', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ 
+                course_id: courseId, 
+                score: score, 
+                total: correctAnswers.length 
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.error || 'Server error occurred');
+        }
+        
+        // Update UI with results
+        btnGroup.style.display = 'block';
+        scoreText.textContent = `${data.score} / ${correctAnswers.length}`;
+        
+        if (data.passed) {
+             icon.textContent = '🎉';
+             heading.textContent = 'Congratulations!';
+             heading.style.color = 'var(--success)';
+             msg.textContent = 'You passed the quiz! Your certificate is ready.';
+             certBtn.style.display = 'block';
+             certBtn.href = data.certificate_url;
+        } else {
+             icon.textContent = '💔';
+             heading.textContent = 'Keep Trying!';
+             heading.style.color = 'var(--danger)';
+             msg.textContent = 'You need a score of 60% or higher to pass. Review the course and try again.';
+             certBtn.style.display = 'none'; // Hide cert button
+        }
+        
+    } catch (error) {
+        icon.textContent = '⚠️';
+        heading.textContent = 'Error';
+        msg.textContent = error.message;
+        btnGroup.style.display = 'block';
+        certBtn.style.display = 'none';
+        console.error(error);
+    }
+});
+
+function closeModal() {
+    document.getElementById('resultModal').style.display = 'none';
+}
+</script>
+{% endblock %}

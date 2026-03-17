@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Online Internship Portal{% endblock %}
+
+{% block content %}
+<section class="hero glassmorphism">
+    <div class="hero-content">
+        <h1 class="gradient-text">Kickstart Your Tech Career Today</h1>
+        <p>Access premium Computer Science Engineering internships and courses—100% free.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('courses') }}" class="btn btn-primary btn-lg pulse-effect">Explore Courses</a>
+            {% if not session.get('user') %}
+            <a href="{{ url_for('signup') }}" class="btn btn-secondary btn-lg">Join for Free</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card glass-panel hover-lift">
+        <div class="feature-icon">🚀</div>
+        <h3>Industry-curated Content</h3>
+        <p>Learn skills directly aligned with what top tech companies are looking for in software engineering candidates.</p>
+    </div>
+    <div class="feature-card glass-panel hover-lift">
+        <div class="feature-icon">🎥</div>
+        <h3>High-quality Video Lectures</h3>
+        <p>Expert-led video tutorials breaking down complex CSE concepts from algorithms to system design.</p>
+    </div>
+    <div class="feature-card glass-panel hover-lift">
+        <div class="feature-icon">📜</div>
+        <h3>Verified Certification</h3>
+        <p>Pass the specific course quizzes and instantly receive a verifiable certificate to showcase on your resume or LinkedIn.</p>
+    </div>
+</section>
+{% endblock %}

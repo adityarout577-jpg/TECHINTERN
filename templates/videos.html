@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Video Lectures - Online Internship Portal{% endblock %}
+
+{% block content %}
+<div class="page-header" style="margin-bottom: 1rem; padding-bottom: 1rem;">
+    <h1 class="gradient-text">Video Lectures</h1>
+    <p>Expert instruction on high-demand computer science topics.</p>
+</div>
+
+<div class="language-selector" style="text-align: center; margin-bottom: 3rem;">
+    <label for="langSelect" style="font-weight: 600; margin-right: 1rem; color: var(--text-main);">Select Language:</label>
+    <select id="langSelect" class="form-control" style="padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--surface); color: var(--text-main); border: 1px solid var(--border-highlight); cursor: pointer;">
+        <option value="english">English</option>
+        <option value="hindi">Hindi</option>
+        <option value="spanish">Spanish</option>
+    </select>
+</div>
+
+<div class="video-container" style="max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+    <div class="video-grid" id="videoGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;">
+        <!-- Videos will be injected here via JavaScript -->
+    </div>
+</div>
+
+<template id="video-card-template">
+    <div class="video-card glass-panel hover-lift" style="display: flex; flex-direction: column; overflow: hidden;">
+        <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+            <iframe class="yt-iframe" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-info" style="padding: 1.5rem;">
+            <h4 class="video-title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--text-main);"></h4>
+            <p class="video-module text-muted" style="font-size: 0.9rem;"></p>
+        </div>
+    </div>
+</template>
+
+<script>
+    const videosData = {
+        english: [
+            { id: "RBSGKlAvoiM", title: "Data Structures & Algorithms Course", module: "Module 1 - Foundation" },
+            { id: "bMknfKXIFA8", title: "React JS Course for Beginners", module: "Module 3 - Web Dev" },
+            { id: "NWONeJKn6kc", title: "Machine Learning Tutorial Python", module: "Module 2 - Machine Learning" },
+            { id: "pTFZFxd4hOI", title: "Docker Tutorial for Beginners", module: "Module 4 - DevOps" }
+        ],
+        hindi: [
+            { id: "AT14lCXuMKI", title: "Data Structures - Complete Course (Hindi)", module: "Module 1 - Foundation" },
+            { id: "-mJFZp84TIY", title: "React JS Tutorial in Hindi", module: "Module 3 - Web Dev" },
+            { id: "JcOXTKuBhwI", title: "Machine Learning in Hindi", module: "Module 2 - Machine Learning" },
+            { id: "R1wG2Q1UzaY", title: "Docker in Hindi", module: "Module 4 - DevOps" }
+        ],
+        spanish: [
+            { id: "z95mZVUcJ-E", title: "Estructuras de Datos y Algoritmos (Español)", module: "Module 1 - Foundation" },
+            { id: "rLoWMU4LzCw", title: "Curso de React.js desde cero", module: "Module 3 - Web Dev" },
+            { id: "vwweE-qR1k8", title: "Machine Learning (Español)", module: "Module 2 - Machine Learning" },
+            { id: "7K5zY0hLuvk", title: "Docker de CERO a EXPERTO", module: "Module 4 - DevOps" }
+        ]
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    const videoGrid = document.getElementById('videoGrid');
+    const template = document.getElementById('video-card-template');
+
+    function renderVideos(language) {
+        videoGrid.innerHTML = ''; // Clear current videos
+        const videos = videosData[language] || videosData['english'];
+        
+        videos.forEach(vid => {
+            const clone = template.content.cloneNode(true);
+            const iframe = clone.querySelector('.yt-iframe');
+            const title = clone.querySelector('.video-title');
+            const module = clone.querySelector('.video-module');
+            
+            iframe.src = `https://www.youtube.com/embed/${vid.id}`;
+            title.textContent = vid.title;
+            module.textContent = vid.module;
+            
+            videoGrid.appendChild(clone);
+        });
+    }
+
+    // Initial load
+    renderVideos(langSelect.value);
+
+    // On language change
+    langSelect.addEventListener('change', (e) => {
+        renderVideos(e.target.value);
+    });
+</script>
+{% endblock %}
